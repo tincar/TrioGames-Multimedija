@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrioGames🕹️</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link 
+    href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" 
+    rel="stylesheet" 
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================ -->
+  <!-- 0. POČETNI EKRAN                                 -->
+  <!-- ================================================ -->
+  <div class="screen active" id="screen-home">
+    <div class="card">
+
+      <span class="home-logo"></span>
+      <h1 class="home-title">TrioGames</h1>
+      <p class="home-sub">Odaberi svoju igru</p>
+
+      <div class="game-cards">
+
+        <!-- Igra 1 -->
+        <button class="game-card gc-pink" onclick="startGame('letters')">
+          <span class="gc-icon">🔤</span>
+          <span class="gc-label">Klikni na slovo</span>
+          <span class="gc-badge">Slova</span>
+        </button>
+
+        <!-- Igra 2 -->
+        <button class="game-card gc-cyan" onclick="startGame('stars')">
+          <span class="gc-icon">⭐</span>
+          <span class="gc-label">Uhvati zvijezde</span>
+          <span class="gc-badge">Brzina</span>
+        </button>
+
+        <!-- Igra 3 -->
+        <button class="game-card gc-purple" onclick="startGame('colors')">
+          <span class="gc-icon">🎨</span>
+          <span class="gc-label">Ponovi boje</span>
+          <span class="gc-badge">Pamćenje</span>
+        </button>
+
+      </div>
+
+      <!-- Gumb za audio upute -->
+      <button
+        class="btn btn-ghost"
+        onclick="speakText('Odaberi igru i klikni na nju!')"
+      >
+        🔊 Slušaj upute
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ================================================ -->
+  <!-- 1. IGRA — KLIKNI SLOVO                           -->
+  <!-- ================================================ -->
+  <div class="screen" id="screen-letters">
+
+    <div class="game-header">
+      <button class="btn btn-ghost" onclick="goHome()">← Natrag</button>
+      <span class="game-title">🔤 Klikni na slovo</span>
+      <div class="score-pill">⭐ <span id="letters-score">0</span></div>
+    </div>
+
+    <div class="card">
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-fill" id="letters-progress" style="width: 0%"></div>
+      </div>
+
+      <!-- Uputa -->
+      <p class="instruction" id="letters-instruction">Klikni slovo A!</p>
+
+      <!-- Rešetka sa slovima -->
+      <div class="letters-grid" id="letters-grid"></div>
+
+      <!-- TTS gumb -->
+      <button
+        class="btn btn-ghost mt-16"
+        onclick="speakText(document.getElementById('letters-instruction').textContent)"
+      >
+        🔊 Ponovi uputu
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================================================ -->
+  <!-- 2. IGRA — HVATI ZVIJEZDU                         -->
+  <!-- ================================================ -->
+  <div class="screen" id="screen-stars">
+
+    <div class="game-header">
+      <button class="btn btn-ghost" onclick="goHome()">← Natrag</button>
+      <span class="game-title">⭐ Uhvati zvijezde</span>
+      <div class="score-pill">⭐ <span id="stars-score-header">0</span></div>
+    </div>
+
+    <div class="card">
+      <p class="instruction">Klikni zvijezdice što brže! ⚡</p>
+
+      <!-- Arena -->
+      <div id="star-arena">
+        <div class="arena-hud">
+          <div class="arena-score" id="arena-score">⭐ 0</div>
+          <div class="arena-timer" id="arena-timer">⏱ 20s</div>
+        </div>
+      </div>
+
+      <p class="stars-status mt-8" id="stars-status">Pritisni START da počneš!</p>
+
+      <button
+        class="btn btn-cyan mt-16"
+        id="stars-start-btn"
+        onclick="Stars.start()"
+      >
+        START
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ================================================ -->
+  <!-- 3. IGRA — PONOVI BOJE                            -->
+  <!-- ================================================ -->
+  <div class="screen" id="screen-colors">
+
+    <div class="game-header">
+      <button class="btn btn-ghost" onclick="goHome()">← Natrag</button>
+      <span class="game-title">🎨 Ponovi boje</span>
+      <div class="score-pill">⭐ <span id="colors-score">0</span></div>
+    </div>
+
+    <div class="card">
+      <!-- Progress bar -->
+      <div class="progress-wrap">
+        <div class="progress-fill" id="colors-progress" style="width: 0%"></div>
+      </div>
+
+      <!-- Faza igre -->
+      <p class="phase-label" id="colors-phase">
+        Runda <span>1</span> od 6
+      </p>
+
+      <!-- Uputa -->
+      <p class="instruction" id="colors-instruction">Zapamti redoslijed boja!</p>
+
+      <!-- Krugovi boja -->
+      <div class="color-circles" id="colors-circles"></div>
+
+      <!-- Točkice napretka -->
+      <div class="sequence-dots" id="colors-dots"></div>
+    </div>
+
+  </div>
+
+  <!-- ================================================ -->
+  <!-- 4. ZAVRŠNI EKRAN                                 -->
+  <!-- ================================================ -->
+  <div class="screen" id="screen-end">
+    <div class="card">
+
+      <span class="end-trophy">🏆</span>
+      <p class="end-label">Tvoj rezultat</p>
+      <div class="end-score" id="end-score">0 / 0</div>
+      <div class="end-stars" id="end-stars"></div>
+      <p class="end-message" id="end-message">Bravo!</p>
+
+      <div class="btn-group">
+        <button class="btn btn-pink"   onclick="replayGame()">🔄 Opet!</button>
+        <button class="btn btn-yellow" onclick="goHome()">🏠 Početak</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================================================ -->
+  <!-- FEEDBACK OVERLAY                                 -->
+  <!-- ================================================ -->
+  <div class="feedback-overlay" id="feedback-overlay">
+    <div class="feedback-box ok" id="feedback-box">✅ Točno!</div>
+  </div>
+
+  <!-- CONFETTI -->
+  <div class="confetti-container" id="confetti-container"></div>
+
+  <!-- JavaScript logika -->
+  <script src="app.js"></script>
+
+</body>
+</html>

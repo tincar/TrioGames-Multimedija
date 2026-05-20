@@ -1,0 +1,694 @@
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
+/* =========================================
+   CSS VARIJABLE
+   ========================================= */
+:root {
+  --bg-deep:    #0a0a1a;
+  --bg-mid:     #0f0f2e;
+  --bg-card:    #151535;
+  --bg-card2:   #1a1a42;
+  --neon-pink:  #ff2d78;
+  --neon-cyan:  #00f5d4;
+  --neon-yellow:#ffe600;
+  --neon-purple:#b44aff;
+  --neon-orange:#ff7b00;
+  --neon-green: #39ff14;
+  --text-main:  #f0eeff;
+  --text-muted: #8888bb;
+  --border:     rgba(180,74,255,0.25);
+  --glow-pink:  0 0 18px rgba(255,45,120,0.55);
+  --glow-cyan:  0 0 18px rgba(0,245,212,0.55);
+  --glow-yellow:0 0 18px rgba(255,230,0,0.55);
+  --radius-lg:  22px;
+  --radius-md:  14px;
+  --radius-sm:  8px;
+  --font-title: 'Comic Neue', cursive, sans-serif;
+  --font-body:  'Comic Neue', cursive, sans-serif;
+}
+
+/* =========================================
+   RESET & BASE
+   ========================================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+  letter-spacing: 0.04em;
+  word-spacing: 0.08em;
+}
+
+/* Zvjezdano nebo u pozadini */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.9) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 20% 90%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 65%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 40% 40%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 15%, rgba(255,255,255,0.8) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Nebulae glow */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 25%, rgba(180,74,255,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 35% at 85% 75%, rgba(0,245,212,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255,45,120,0.05) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================================
+   EKRANI
+   ========================================= */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 680px;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+  animation: screenIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.screen.active { display: flex; flex-direction: column; align-items: center; }
+
+@keyframes screenIn {
+  from { opacity: 0; transform: scale(0.88) translateY(24px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* =========================================
+   KARTICE
+   ========================================= */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.04) inset,
+    0 32px 64px rgba(0,0,0,0.6);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sjajna linija na vrhu kartice */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-purple), transparent);
+}
+
+/* =========================================
+   POČETNI EKRAN
+   ========================================= */
+.home-logo {
+  font-size: 72px;
+  display: block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 20px rgba(255,230,0,0.7));
+  animation: floatLogo 3s ease-in-out infinite;
+}
+@keyframes floatLogo {
+  0%,100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-14px) rotate(3deg); }
+}
+
+.home-title {
+  font-family: var(--font-title);
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 1px;
+  /* Brisanje gradijenta i postavljanje klasične boje slova */
+  color: #ffffff; 
+  -webkit-background-clip: initial;
+  -webkit-text-fill-color: initial;
+  background-clip: initial;
+  text-shadow: none;
+  margin-bottom: 6px;
+}
+
+.home-sub {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* Kartice igara */
+.game-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.game-card {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px 10px;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s, border-color 0.25s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.game-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.game-card:hover { transform: translateY(-6px) scale(1.04); }
+.game-card:active { transform: scale(0.97); }
+.game-card:hover::after { opacity: 1; }
+
+.game-card.gc-pink  { border-color: var(--neon-pink); }
+.game-card.gc-pink:hover  { box-shadow: var(--glow-pink), 0 16px 40px rgba(0,0,0,0.4); }
+.game-card.gc-cyan  { border-color: var(--neon-cyan); }
+.game-card.gc-cyan:hover  { box-shadow: var(--glow-cyan), 0 16px 40px rgba(0,0,0,0.4); }
+.game-card.gc-purple { border-color: var(--neon-purple); }
+.game-card.gc-purple:hover { box-shadow: 0 0 18px rgba(180,74,255,0.55), 0 16px 40px rgba(0,0,0,0.4); }
+
+.gc-icon {
+  font-size: 42px;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+.gc-label {
+  font-family: var(--font-title);
+  font-size: 15px;
+  color: var(--text-main);
+  letter-spacing: 0.5px;
+}
+.gc-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin-top: 2px;
+}
+.gc-pink  .gc-badge { background: rgba(255,45,120,0.15); color: var(--neon-pink); }
+.gc-cyan  .gc-badge { background: rgba(0,245,212,0.15); color: var(--neon-cyan); }
+.gc-purple .gc-badge { background: rgba(180,74,255,0.15); color: var(--neon-purple); }
+
+/* =========================================
+   GUMBI
+   ========================================= */
+.btn {
+  font-family: var(--font-title);
+  font-size: 18px;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 36px;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover  { transform: translateY(-3px); }
+.btn:active { transform: scale(0.96); }
+
+.btn-pink {
+  background: var(--neon-pink);
+  color: #fff;
+  box-shadow: var(--glow-pink);
+}
+.btn-cyan {
+  background: var(--neon-cyan);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-cyan);
+}
+.btn-yellow {
+  background: var(--neon-yellow);
+  color: var(--bg-deep);
+  box-shadow: var(--glow-yellow);
+}
+.btn-ghost {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 15px;
+  padding: 10px 22px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--text-main); }
+
+.btn-group {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =========================================
+   ZAGLAVLJE IGRE
+   ========================================= */
+.game-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.game-title {
+  font-family: var(--font-title);
+  font-size: 22px;
+  color: var(--text-main);
+  letter-spacing: 1px;
+}
+
+.score-pill {
+  background: rgba(255,230,0,0.1);
+  border: 1px solid rgba(255,230,0,0.3);
+  border-radius: 50px;
+  padding: 7px 18px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  color: var(--neon-yellow);
+  box-shadow: var(--glow-yellow);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Progress bar */
+.progress-wrap {
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+  box-shadow: 0 0 10px rgba(0,245,212,0.5);
+  transition: width 0.5s ease;
+}
+
+/* Uputa */
+.instruction {
+  font-family: var(--font-title);
+  font-size: 30px;
+  color: var(--text-main);
+  margin-bottom: 30px;
+  line-height: 1.3;
+  text-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* =========================================
+   IGRA 1 — KLIKNI SLOVO
+   ========================================= */
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.letter-btn {
+  background: var(--bg-card2);
+  border: 2px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  font-family: var(--font-title);
+  font-size: 60px;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.34,1.56,0.64,1);
+  line-height: 1;
+}
+.letter-btn:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+  transform: scale(1.07);
+}
+.letter-btn.correct {
+  background: rgba(57,255,20,0.12);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 24px rgba(57,255,20,0.4);
+  animation: popLetter 0.35s ease;
+}
+.letter-btn.wrong {
+  background: rgba(255,45,120,0.12);
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+  animation: shakeLetter 0.4s ease;
+}
+
+@keyframes popLetter {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes shakeLetter {
+  0%,100% { transform: translateX(0); }
+  25%     { transform: translateX(-10px); }
+  75%     { transform: translateX(10px); }
+}
+
+/* =========================================
+   IGRA 2 — HVATI ZVIJEZDU
+   ========================================= */
+#star-arena {
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0,245,212,0.2);
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(0,245,212,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, rgba(180,74,255,0.06) 0%, transparent 60%),
+    var(--bg-mid);
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  box-shadow: 0 0 40px rgba(0,245,212,0.08), inset 0 0 60px rgba(0,0,0,0.3);
+  margin-bottom: 18px;
+}
+
+/* Grid linije */
+#star-arena::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,212,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,212,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.star-obj {
+  position: absolute;
+  font-size: 52px;
+  cursor: pointer;
+  user-select: none;
+  filter: drop-shadow(0 0 14px rgba(255,230,0,0.9));
+  animation: starSpin 2s linear infinite;
+  transition: transform 0.1s;
+  z-index: 2;
+}
+@keyframes starSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  50%  { transform: rotate(20deg) scale(1.12); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+.star-obj:hover { transform: scale(1.35) !important; filter: drop-shadow(0 0 22px rgba(255,230,0,1)); }
+
+.arena-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+}
+
+.arena-score, .arena-timer {
+  font-family: var(--font-title);
+  font-size: 24px;
+  padding: 6px 16px;
+  border-radius: 50px;
+  backdrop-filter: blur(8px);
+}
+.arena-score {
+  background: rgba(255,230,0,0.12);
+  border: 1px solid rgba(255,230,0,0.3);
+  color: var(--neon-yellow);
+}
+.arena-timer {
+  background: rgba(0,245,212,0.12);
+  border: 1px solid rgba(0,245,212,0.3);
+  color: var(--neon-cyan);
+}
+.arena-timer.urgent {
+  color: var(--neon-pink);
+  border-color: var(--neon-pink);
+  background: rgba(255,45,120,0.12);
+  animation: timerPulse 0.5s ease infinite;
+}
+@keyframes timerPulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.08); }
+}
+
+.click-pop {
+  position: absolute;
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--neon-yellow);
+  pointer-events: none;
+  text-shadow: var(--glow-yellow);
+  animation: popUp 0.7s ease forwards;
+  z-index: 4;
+}
+@keyframes popUp {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(-70px) scale(1.6); }
+}
+
+.stars-status {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   IGRA 3 — PONOVI BOJE
+   ========================================= */
+.phase-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.phase-label span { color: var(--neon-pink); }
+
+.color-circles {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+}
+
+.color-circle {
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid rgba(255,255,255,0.08);
+  transition: transform 0.18s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s;
+  position: relative;
+}
+.color-circle:hover {
+  transform: scale(1.12);
+  border-color: rgba(255,255,255,0.3);
+}
+.color-circle.lit {
+  transform: scale(1.2);
+  border-color: white;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.25), 0 0 40px currentColor;
+}
+.color-circle.wrong-click {
+  animation: shakeLetter 0.4s ease;
+  border-color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+}
+
+/* Broj koraka */
+.sequence-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.dot.filled {
+  background: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0,245,212,0.6);
+}
+
+/* =========================================
+   FEEDBACK OVERLAY
+   ========================================= */
+.feedback-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.feedback-overlay.show { opacity: 1; }
+
+.feedback-box {
+  border-radius: var(--radius-lg);
+  padding: 28px 56px;
+  font-family: var(--font-title);
+  font-size: 44px;
+  letter-spacing: 1px;
+  backdrop-filter: blur(16px);
+  animation: popLetter 0.3s ease;
+}
+.feedback-box.ok {
+  background: rgba(57,255,20,0.12);
+  border: 2px solid var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 40px rgba(57,255,20,0.3);
+}
+.feedback-box.err {
+  background: rgba(255,45,120,0.12);
+  border: 2px solid var(--neon-pink);
+  color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+}
+
+/* =========================================
+   ZAVRŠNI EKRAN
+   ========================================= */
+.end-trophy {
+  font-size: 80px;
+  display: block;
+  filter: drop-shadow(0 0 30px rgba(255,230,0,0.8));
+  animation: floatLogo 2s ease-in-out infinite;
+  margin-bottom: 12px;
+}
+
+.end-label {
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.end-score {
+  font-family: var(--font-title);
+  font-size: 72px;
+  background: linear-gradient(135deg, var(--neon-yellow), var(--neon-pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  animation: popLetter 0.5s ease;
+}
+
+.end-stars {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 40px;
+}
+.end-stars span {
+  display: inline-block;
+  filter: drop-shadow(0 0 12px rgba(255,230,0,0.8));
+  animation: starAppear 0.4s cubic-bezier(0.34,1.56,0.64,1) backwards;
+}
+.end-stars span:nth-child(1) { animation-delay: 0.1s; }
+.end-stars span:nth-child(2) { animation-delay: 0.3s; }
+.end-stars span:nth-child(3) { animation-delay: 0.5s; }
+
+@keyframes starAppear {
+  from { opacity: 0; transform: scale(0) rotate(-30deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.end-message {
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--text-main);
+  margin: 10px 0 32px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   CONFETTI
+   ========================================= */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  border-radius: 3px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* =========================================
+   UTILITY
+   ========================================= */
+.mt-8  { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
